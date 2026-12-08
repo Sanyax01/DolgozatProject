@@ -119,7 +119,7 @@ namespace DolgozatProject.TestKonyvtar
         {
             D.Pontok = new List<int>();
             Assert.That(D.Jo, Is.EqualTo(0));
-        }
+        } 
         [Test]
         public void VanJoSzelsoErtek()
         {
