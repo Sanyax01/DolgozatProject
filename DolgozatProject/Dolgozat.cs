@@ -123,6 +123,23 @@
         }
 
 
+        public bool Ervenytelen()
+        {
+            int nemirt = 0;
+            foreach (int x in Pontok)
+            {
+                if (x == -1) 
+                {
+                    nemirt += 1;
+                }
+            }
+            if (nemirt >= Pontok.Count / 2)
+            {
+                return true;
+            }
+
+            return false;
+        }
 
 
 

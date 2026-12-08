@@ -37,6 +37,7 @@ namespace DolgozatProject.TestKonyvtar
         [Test]
         public void MindenkiIrtDogat()
         {
+            D.Pontok = new List<int>();
             D.PontFelvesz(10);
             Assert.That(D.MindenkiMegirta(), Is.True);
         }
@@ -147,7 +148,7 @@ namespace DolgozatProject.TestKonyvtar
         }
 
 
-
+        //Gyanus---------------------
         [Test]
         public void VanGyanus()
         {
@@ -171,8 +172,39 @@ namespace DolgozatProject.TestKonyvtar
         }
 
 
-
-
+        //Ervenytelen-.------------------------
+        [Test]
+        public void DolgozatErvenytelen()
+        {
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            Assert.That(D.Ervenytelen(),Is.True);
+        }
+        [Test]
+        public void DolgozatErvenyes()
+        {
+            D.Pontok = new List<int>();
+            Assert.That(D.Ervenytelen(), Is.True);
+        }
+        [Test]
+        public void DolgozatHataresetDeErvenytelen()
+        {
+            D.Pontok = new List<int>();
+            D.PontFelvesz(1);
+            D.PontFelvesz(1);
+            D.PontFelvesz(1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            D.PontFelvesz(-1);
+            Assert.That(D.Ervenytelen(), Is.True);
+        }
 
 
     }
