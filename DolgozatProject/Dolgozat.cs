@@ -88,16 +88,43 @@
 
         public int Jeles()
         {
-            int jo = 0;
+            int jeles = 0;
             foreach (int x in Pontok)
             {
                 if (x >= 81)
                 {
-                    jo += 1;
+                    jeles += 1;
                 }
             }
-            return jo;
+            return jeles;
         }
+
+        public bool Gyanus(int kivalok)
+        {
+            int jeles = 0;
+            foreach (int x in Pontok)
+            {
+                if (x >= 81)
+                {
+                    jeles += 1;
+                }
+            }
+            if (kivalok < 0)
+            {
+                throw new ArgumentException("Nem lehet -1 kiváló, érvénytelen paraméter");
+            }
+            if (kivalok < jeles) 
+            {
+                return true;
+            }
+
+
+            return false;
+        }
+
+
+
+
 
     }
         

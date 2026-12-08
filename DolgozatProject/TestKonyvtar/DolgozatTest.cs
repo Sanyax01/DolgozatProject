@@ -126,6 +126,54 @@ namespace DolgozatProject.TestKonyvtar
             D.PontFelvesz(71);
             Assert.That(D.Jo, Is.Not.EqualTo(0));
         }
+        //Jeles------------------------------
+        [Test]
+        public void VanJeles()
+        {
+            D.PontFelvesz(89);
+            Assert.That(D.Jeles, Is.Not.EqualTo(0));
+        }
+        [Test]
+        public void NincsJeles()
+        {
+            D.Pontok = new List<int>();
+            Assert.That(D.Jeles, Is.EqualTo(0));
+        }
+        [Test]
+        public void VanJelesSzelsoErtek()
+        {
+            D.PontFelvesz(81);
+            Assert.That(D.Jeles, Is.Not.EqualTo(0));
+        }
+
+
+
+        [Test]
+        public void VanGyanus()
+        {
+            D.PontFelvesz(81);
+            D.PontFelvesz(99);
+            D.PontFelvesz(100);
+            Assert.That(D.Gyanus(2), Is.True);
+        }
+        [Test]
+        public void NincsGyanus()
+        {
+            D.PontFelvesz(81);
+            D.PontFelvesz(99);
+            D.PontFelvesz(100);
+            Assert.That(D.Gyanus(100), Is.False);
+        }
+        [Test]
+        public void GyanusRosszBemenet()
+        {
+            Assert.That(() => D.Gyanus(-12103), Throws.TypeOf<ArgumentException>());
+        }
+
+
+
+
+
 
     }
 }
